@@ -7,3 +7,4 @@ PPA_TARGET = {
 }
 
 FINAL_FILE = "packages/packages.js"
+URLS_FILE = "packages/urls.txt"

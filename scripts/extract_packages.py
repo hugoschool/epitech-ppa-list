@@ -4,7 +4,7 @@ import re
 import requests
 import os
 
-from config import DOWNLOAD_FOLDER, FINAL_FILE, PPA_TARGET
+from config import DOWNLOAD_FOLDER, FINAL_FILE, PPA_TARGET, URLS_FILE
 
 
 CHANGELOG_REGEX = r"\((.*)\)"
@@ -80,7 +80,23 @@ def get_package_release_codename(package_name: str, version: str) -> str | None:
         return None
 
 
+def get_packages_urls() -> dict[str, str]:
+    urls: dict[str, str] = {}
+
+    with open(URLS_FILE, "r") as f:
+        lines = f.read().splitlines()
+
+        for line in lines:
+            package = line.split("|")[0]
+            link = line.split("|")[1]
+
+            urls[package] = link
+
+    return urls
+
+
 def main():
+    packages_url = get_packages_urls()
     result = []
 
     for archive in sorted(os.listdir(DOWNLOAD_FOLDER)):
@@ -98,12 +114,17 @@ def main():
 
         release = get_package_release_codename(package_name, version)
 
+        url = None
+        if package_name in packages_url:
+            url = packages_url[package_name]
+
         result.append(
             {
                 "name": package_name,
                 "packages": sorted(packages),
                 "version": version,
                 "release": release,
+                "url": url,
             }
         )
 

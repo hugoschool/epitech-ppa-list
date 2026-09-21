@@ -2,7 +2,7 @@ import os
 import re
 import requests
 
-from config import DOWNLOAD_FOLDER, PPA_TARGET
+from config import DOWNLOAD_FOLDER, PPA_TARGET, URLS_FILE
 
 HREF_REGEX = r"(?i)<a([^>]+)>(.+?)<\/a>"
 
@@ -69,6 +69,10 @@ def main():
 
         base_package_link = f"{base_link}/{package[0]}/{package}"
         options_package_link = f"{base_package_link}/{OPTIONS}"
+
+        with open(URLS_FILE, "a") as f:
+            # Include the last modified options on every package link
+            f.write(f"{package}|{options_package_link}\n")
 
         archive_name = fetch_archive_name(options_package_link)
         if archive_name is None:
