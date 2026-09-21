@@ -6,9 +6,14 @@ console.log(packages);
 packages.forEach(element => {
     const div = document.createElement("div");
 
+    const name_link = document.createElement("a");
+    name_link.href = element["url"];
+
     const name = document.createElement("h1");
     name.innerText = element["name"];
     name.id = element["name"];
+
+    name_link.append(name)
 
     const details = document.createElement("p");
 
@@ -30,7 +35,7 @@ packages.forEach(element => {
         packages_list.append(single_package);
     });
 
-    div.append(name);
+    div.append(name_link);
     div.append(details);
     div.append(packages_list);
     root.append(div);
