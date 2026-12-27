@@ -2,14 +2,14 @@ import os
 import re
 import requests
 
-from config import DOWNLOAD_FOLDER, PPA_TARGET, URLS_FILE
+from config import DEFAULT_TIMEOUT, DOWNLOAD_FOLDER, PPA_TARGET, URLS_FILE
 
 HREF_REGEX = r"(?i)<a([^>]+)>(.+?)<\/a>"
 
 
 def fetch_packages(base_url: str) -> list[str]:
     packages = []
-    res = requests.get(base_url, timeout=10)
+    res = requests.get(base_url, timeout=DEFAULT_TIMEOUT)
 
     if not res.ok:
         res.raise_for_status()
@@ -19,7 +19,7 @@ def fetch_packages(base_url: str) -> list[str]:
         # Packages are grouped by letters, all `epitech-` packages are grouped inside `e/`
         letter = matches[i][1]
 
-        res = requests.get(f"{base_url}/{letter}", timeout=10)
+        res = requests.get(f"{base_url}/{letter}", timeout=DEFAULT_TIMEOUT)
         if not res.ok:
             res.raise_for_status()
 
@@ -33,7 +33,7 @@ def fetch_packages(base_url: str) -> list[str]:
 
 
 def fetch_archive_name(url: str) -> str | None:
-    res = requests.get(url, timeout=10)
+    res = requests.get(url, timeout=DEFAULT_TIMEOUT)
 
     if not res.ok:
         return None
@@ -51,7 +51,7 @@ def fetch_archive_name(url: str) -> str | None:
 
 
 def download_archive(base_url: str, archive_name: str, final_path: str) -> None:
-    res = requests.get(f"{base_url}/{archive_name}", timeout=10)
+    res = requests.get(f"{base_url}/{archive_name}", timeout=DEFAULT_TIMEOUT)
 
     os.makedirs(os.path.dirname(final_path), exist_ok=True)
     with open(final_path, "wb") as f:

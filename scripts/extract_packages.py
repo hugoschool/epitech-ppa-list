@@ -4,7 +4,7 @@ import re
 import requests
 import os
 
-from config import DOWNLOAD_FOLDER, FINAL_FILE, PPA_TARGET, URLS_FILE
+from config import DEFAULT_TIMEOUT, DOWNLOAD_FOLDER, FINAL_FILE, PPA_TARGET, URLS_FILE
 
 
 CHANGELOG_REGEX = r"\((.*)\)"
@@ -63,7 +63,7 @@ def get_package_release_codename(package_name: str, version: str) -> str | None:
         res = requests.get(
             f"https://api.launchpad.net/devel/~{PPA_TARGET['author']}/+archive/ubuntu/{PPA_TARGET['archive_name']}",
             params=params,
-            timeout=10,
+            timeout=DEFAULT_TIMEOUT,
         )
 
         if not res.ok:
